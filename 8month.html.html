@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thaara · Our 8 Months</title>
+<meta name="claude:search" content="A romantic one-page website for Thaara celebrating eight months of love. Eight glowing moons on a night-sky timeline, one for each month; tap a moon to read a small note. Deep plum sky, rose and gold accents, soft floating hearts, ends with a love letter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#25102e;--sky2:#3d1a45;--rose:#f0a7bc;--gold:#f4cf86;--blush:#fff0f3;--mute:#cfa9c0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--sky2),var(--sky) 70%) fixed;color:var(--blush);font-family:Karla,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:var(--rose);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 22px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero small{color:var(--mute);font-size:1.05rem;letter-spacing:.04em}
+h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(4.5rem,22vw,10rem);line-height:.95;margin:.1em 0;background:linear-gradient(180deg,var(--blush),var(--rose) 70%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 22px rgba(240,167,188,.55))}}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;color:var(--gold);margin:0}
+.count{margin-top:2.2rem;display:flex;gap:1.6rem;justify-content:center}
+.count div{min-width:64px}
+.count b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--blush);font-weight:500}
+.count i{font-style:normal;font-size:.9rem;color:var(--mute)}
+.hint{margin-top:3rem;color:var(--mute);font-size:.95rem}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.3rem;text-align:center;margin:0 0 .3em}
+.lead{text-align:center;color:var(--mute);margin:0 auto 2.5rem;max-width:30em}
+.path{position:relative;display:flex;flex-direction:column;gap:2.2rem;padding:1rem 0 3rem}
+.path::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--rose),transparent);opacity:.35}
+.m{position:relative;display:flex;align-items:center;gap:1.2rem;width:50%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.m:nth-child(odd){align-self:flex-start;flex-direction:row-reverse;text-align:right;padding-right:22px}
+.m:nth-child(even){align-self:flex-end;padding-left:22px}
+.moon{flex:none;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6dc,var(--gold) 55%,#c99a4a);box-shadow:0 0 28px rgba(244,207,134,.5);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:700;color:#5a3317;transition:transform .3s,box-shadow .3s}
+.m:hover .moon,.m:focus-visible .moon,.m[aria-expanded=true] .moon{transform:scale(1.12);box-shadow:0 0 44px rgba(244,207,134,.85)}
+.m:focus-visible{outline:2px solid var(--rose);outline-offset:6px;border-radius:12px}
+.m h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:500}
+.m p{margin:.2rem 0 0;font-size:.95rem;color:var(--blush);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s}
+.m[aria-expanded=true] p{max-height:12em;opacity:1}
+.m .tap{display:block;font-size:.85rem;color:var(--mute)}
+.m[aria-expanded=true] .tap{display:none}
+.letter{margin:2rem 0 4rem;padding:2.6rem 1.8rem;border:1px solid rgba(240,167,188,.35);border-radius:6px;background:rgba(255,240,243,.05);text-align:center}
+.letter p{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.65;margin:.7em auto;max-width:26em}
+.sign{color:var(--gold);font-style:italic}
+.final{text-align:center;padding:1rem 0 5rem}
+button.btn{background:var(--rose);color:#3a1240;border:0;border-radius:999px;padding:.9rem 2rem;font:500 1.05rem Karla,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+button.btn:hover{background:var(--gold);transform:translateY(-2px)}
+button.btn:focus-visible{outline:2px solid var(--blush);outline-offset:4px}
+#reply{min-height:2.4em;margin-top:1.2rem;font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--gold)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--blush);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+.pop{position:fixed;pointer-events:none;z-index:5;color:var(--rose);animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translateY(-70px) scale(1.4);opacity:0}}
+.reasons{text-align:center;padding:1rem 0 3rem}
+.card{min-height:9.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;max-width:30em;padding:1.6rem;border:1px solid rgba(244,207,134,.4);border-radius:6px;background:rgba(255,240,243,.06);font-family:"Cormorant Garamond",serif;font-size:1.65rem;line-height:1.4;color:var(--gold);transition:opacity .35s}
+.card.fade{opacity:0}
+.rc{color:var(--mute);font-size:.9rem;margin-top:.9rem}
+@media(prefers-reduced-motion:reduce){.pop{display:none}}
+@media(max-width:560px){.m{width:100%;align-self:stretch!important;flex-direction:row!important;text-align:left!important;padding:0!important}.path::before{left:34px}.count{gap:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.m p{max-height:12em;opacity:1}.m .tap{display:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+<section class="hero">
+  <small>For the girl who changed my life</small>
+  <h1>Thaara</h1>
+  <p class="sub">eight months of you and me</p>
+  <div class="count" aria-label="Time together">
+    <div><b>8</b><i>months</i></div><div><b>240</b><i>days, about</i></div><div><b>∞</b><i>reasons</i></div>
+  </div>
+  <p class="hint">Scroll down. Every moon is a month of us.</p>
+</section>
+
+<section>
+  <h2>Our eight moons</h2>
+  <p class="lead">Tap a moon to open that month.</p>
+  <div class="path" id="path"></div>
+</section>
+
+<section class="reasons">
+  <h2>Reasons I love you</h2>
+  <p class="lead">There are too many to count, but here are a few.</p>
+  <div class="card" id="card" aria-live="polite">Tap the button to open one.</div>
+  <button class="btn" id="why">Show me a reason</button>
+  <div class="rc" id="rc"></div>
+</section>
+
+<section class="letter">
+  <h2>A letter for you</h2>
+  <p>Thaara, in eight months you turned ordinary days into the ones I want to remember.</p>
+  <p>Your smile is my favourite place to come home to, and your voice is my calmest song.</p>
+  <p>Whatever the next month brings, I want to walk through it holding your hand.</p>
+  <p class="sign">Always yours, Praveen</p>
+</section>
+
+<section class="final">
+  <h2>One last question</h2>
+  <p class="lead">Will you keep making memories with me?</p>
+  <button class="btn" id="yes">Yes, always</button>
+  <div id="reply" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+var months=[
+["Month 1","The beginning","The day everything started. I didn't know yet how much you would mean to me."],
+["Month 2","Getting to know you","Long talks, little jokes, and the feeling that I could tell you anything."],
+["Month 3","Falling deeper","Somewhere in these weeks, you became my favourite person."],
+["Month 4","Our little habits","Good morning messages, late-night calls, and the way you make me laugh."],
+["Month 5","Through everything","Even on the hard days, you were my peace."],
+["Month 6","Half a year","Six months, and I'd choose you again every single day."],
+["Month 7","Closer than ever","With you, the future feels warm and bright."],
+["Month 8","Today and always","Eight months of love, and this is only the beginning."]
+];
+var p=document.getElementById('path');
+months.forEach(function(m,i){
+  var b=document.createElement('button');
+  b.className='m';b.setAttribute('aria-expanded','false');
+  b.innerHTML='<span class="moon">'+(i+1)+'</span><span><h3>'+m[1]+'</h3><span class="tap">'+m[0]+'. Tap to open</span><p>'+m[2]+'</p></span>';
+  b.onclick=function(){
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',open?'false':'true');
+  };
+  p.appendChild(b);
+});
+var h=document.getElementById('hearts');
+for(var i=0;i<16;i++){
+  var s=document.createElement('span');
+  s.textContent='\u2665';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';
+  s.style.animationDuration=(9+Math.random()*10)+'s';
+  s.style.animationDelay=(Math.random()*12)+'s';
+  h.appendChild(s);
+}
+var st=document.createElement('div');st.className='stars';st.setAttribute('aria-hidden','true');
+for(var i=0;i<70;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=Math.random()*3+'s';d.style.animationDuration=(2+Math.random()*3)+'s';st.appendChild(d);}
+document.body.insertBefore(st,document.body.firstChild);
+var reasons=["Your smile makes my whole day better.","You listen like what I say really matters.","Your laugh is my favourite sound.","You make ordinary moments feel special.","You are kind to everyone around you.","With you, I can just be myself.","You believe in me when I doubt myself.","Your name, Thaara, means a star, and you light up my sky.","You make me want to be a better man.","Even your silence feels like home.","You turn small things into memories.","Because it is you, and it will always be you."];
+var ri=-1,card=document.getElementById('card');
+document.getElementById('why').onclick=function(){
+  var n;do{n=Math.floor(Math.random()*reasons.length)}while(n===ri);ri=n;
+  card.classList.add('fade');
+  setTimeout(function(){card.textContent=reasons[n];card.classList.remove('fade')},300);
+};
+document.addEventListener('click',function(e){
+  var s=document.createElement('span');s.className='pop';s.textContent='\u2665';
+  s.style.left=(e.clientX-8)+'px';s.style.top=(e.clientY-8)+'px';
+  document.body.appendChild(s);setTimeout(function(){s.remove()},1300);
+});
+document.getElementById('yes').onclick=function(){
+  document.getElementById('reply').textContent='I love you, Thaara \u2665';
+  for(var i=0;i<24;i++){
+    var s=document.createElement('span');
+    s.textContent='\u2665';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(16+Math.random()*24)+'px';
+    s.style.animationDuration=(4+Math.random()*4)+'s';
+    s.style.animationDelay=(Math.random()*1.5)+'s';
+    h.appendChild(s);
+  }
+};
+</script>
+</body>
+</html>
